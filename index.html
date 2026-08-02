@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Nafisa Jannat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+overflow:hidden;
+height:100vh;
+background:linear-gradient(180deg,#09001f,#25004a,#12001f);
+color:#fff;
+}
+#gift{
+position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+font-size:130px;cursor:pointer;transition:.4s;filter:drop-shadow(0 0 25px gold);
+animation:bounce 1.8s infinite;
+}
+@keyframes bounce{50%{transform:translate(-50%,-55%) scale(1.08)}}
+#scene{display:none;width:100%;height:100%;}
+.center{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+text-align:center;z-index:10}
+h1{font-size:58px;color:#ffd54f;text-shadow:0 0 20px #ff4}
+h2{font-size:32px;margin-top:12px;color:#ff9dcf}
+.cake{font-size:120px;margin:20px 0;animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.item{position:absolute;font-size:28px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.heart{color:#ff4f8a}
+.balloon{font-size:42px;animation:rise 9s linear forwards}
+@keyframes rise{from{transform:translateY(110vh)}to{transform:translateY(-120vh)}}
+.photo{
+width:120px;height:120px;border:4px solid #fff;border-radius:18px;
+object-fit:cover;box-shadow:0 0 20px rgba(255,255,255,.5)}
+.gallery{
+position:absolute;bottom:18px;width:100%;
+display:flex;justify-content:center;gap:16px;z-index:9}
+.note{margin-top:12px;font-size:20px}
+</style>
+</head>
+<body>
+
+<div id="gift">🎁</div>
+
+<div id="scene">
+<div class="center">
+<div class="cake">🎂</div>
+<h1>🎉 HAPPY BIRTHDAY</h1>
+<h2>DEAR NAFISA JANNAT ❤️</h2>
+<p class="note">
+May your life be filled with happiness, success, love and beautiful memories.<br>
+Have an amazing birthday! 🎈✨
+</p>
+</div>
+
+<div class="gallery">
+<img class="photo" src="https://placehold.co/300x300?text=Photo+1">
+<img class="photo" src="https://placehold.co/300x300?text=Photo+2">
+<img class="photo" src="https://placehold.co/300x300?text=Photo+3">
+<img class="photo" src="https://placehold.co/300x300?text=Photo+4">
+</div>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="cv"></canvas>
+</div>
+
+<script>
+const gift=document.getElementById("gift");
+const scene=document.getElementById("scene");
+gift.onclick=()=>{
+gift.style.display="none";
+scene.style.display="block";
+document.getElementById("music").play().catch(()=>{});
+
+for(let i=0;i<250;i++)drop(["🎉","✨","🎊","💖"]);
+for(let i=0;i<30;i++)balloon();
+fireworks();
+setInterval(()=>drop(["💖","✨"]),500);
+};
+
+function drop(arr){
+let d=document.createElement("div");
+d.className="item";
+d.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+d.style.left=Math.random()*100+"vw";
+d.style.top="-40px";
+d.style.fontSize=(18+Math.random()*35)+"px";
+d.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),9000);
+}
+function balloon(){
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"vw";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),9000);
+}
+
+const c=document.getElementById("cv");
+const ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight;}
+resize();onresize=resize;
+let parts=[];
+function boom(){
+let x=Math.random()*c.width,y=Math.random()*c.height/2;
+for(let i=0;i<70;i++){
+parts.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,l:80+Math.random()*40});
+}
+}
+function fireworks(){setInterval(boom,900);}
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+parts.forEach((p,i)=>{
+p.x+=p.vx;p.y+=p.vy;p.vy+=0.04;p.l--;
+ctx.fillStyle=`hsl(${(p.l*5)%360},100%,60%)`;
+ctx.beginPath();ctx.arc(p.x,p.y,3,0,6.28);ctx.fill();
+if(p.l<=0)parts.splice(i,1);
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
